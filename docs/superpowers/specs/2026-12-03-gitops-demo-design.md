@@ -16,8 +16,6 @@ Repository layout:
 ```text
 README.md
 compose.yaml
-site/
-└── index.html
 ```
 
 ## Compose Contract
@@ -27,8 +25,8 @@ The root `compose.yaml` defines one service named `demo`.
 - Image: `nginx:1.29-alpine`
 - Host port: `${DEMO_PORT:-18080}`
 - Container port: `80`
-- Static content: `./site` mounted read-only at
-  `/usr/share/nginx/html`
+- Static content: embedded with a Compose config and mounted at
+  `/usr/share/nginx/html/index.html`
 - Restart policy: `unless-stopped`
 - Health check: request `/` from inside the Nginx container
 
